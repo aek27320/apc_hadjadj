@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بلدية حجاج - ولاية مستغانم | البوابة الرقمية الرسمية</title>
+<meta name="theme-color" content="#1a6b7a">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-dark:#0b3d4c;--teal-main:#1a6b7a;--teal-mid:#2a8fa0;--teal-light:#4db8cc;
+  --gold:#c9941a;--gold-light:#e8b84a;--gold-pale:#fdf3dc;
+  --cream:#f4f1eb;--white:#fff;--text-dark:#0d2b33;--text-mid:#1e5464;
+  --shadow:rgba(11,61,76,0.15);--red:#c0392b;--green-ok:#27ae60;--orange:#e67e22;
+  --transition:all .25s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--cream);color:var(--text-dark);line-height:1.6;direction:rtl;text-align:right}
+
+/* ===== EMERGENCY ALERT BAR ===== */
+.emergency-alert{background:linear-gradient(135deg,var(--red),#a93226);color:white;padding:12px 20px;text-align:center;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;animation:emergencyPulse 2s infinite;position:relative;z-index:1000}
+@keyframes emergencyPulse{0%,100%{opacity:1}50%{opacity:.85}}
+.emergency-alert.hidden{display:none}
+.emergency-alert button{background:none;border:none;color:white;font-size:18px;cursor:pointer;margin-right:10px}
+
+/* ===== SKIP LINK ===== */
+.skip-link{position:absolute;top:-40px;right:20px;background:var(--teal-dark);color:white;padding:10px 20px;border-radius:8px;z-index:9999;text-decoration:none}
+.skip-link:focus{top:20px}
+
+/* ===== LANGUAGE TOGGLE ===== */
+.lang-toggle{position:fixed;top:60px;left:15px;z-index:1001;background:var(--white);border:2px solid var(--teal-main);border-radius:10px;padding:4px;display:flex;gap:2px;box-shadow:0 4px 16px var(--shadow)}
+.lang-btn{padding:8px 16px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-family:'Cairo';font-size:13px;font-weight:700;color:#666}
+.lang-btn.active{background:var(--teal-main);color:white}
+
+/* ===== SEARCH BAR ===== */
+.search-bar{background:var(--white);padding:12px 20px;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100}
+.search-bar input{flex:1;padding:12px 16px;border:2px solid #ddd;border-radius:12px;font-family:'Cairo';font-size:14px;direction:rtl}
+.search-bar input:focus{border-color:var(--teal-mid);outline:none}
+.search-bar button{background:var(--teal-main);color:white;border:none;border-radius:12px;padding:12px 20px;cursor:pointer;font-family:'Cairo';font-weight:600}
+.search-results{position:absolute;top:100%;right:20px;left:20px;background:white;border-radius:16px;box-shadow:0 12px 40px var(--shadow);max-height:450px;overflow-y:auto;display:none;z-index:999}
+.search-results.active{display:block}
+.search-result-item{padding:14px 18px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.search-result-item:hover{background:var(--cream)}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--white);padding:14px 24px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:9999;opacity:0;visibility:hidden;transition:all .3s}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.toast.success{border-right:4px solid var(--green-ok)}
+.toast.error{border-right:4px solid var(--red)}
+.toast.info{border-right:4px solid var(--teal-main)}
+
+/* ===== TICKER BAR ===== */
+.ticker-bar{background:var(--teal-dark);color:white;display:flex;align-items:center;overflow:hidden}
+.ticker-label{background:var(--gold);color:var(--teal-dark);padding:8px 16px;font-weight:700;font-size:13px}
+.ticker-wrapper{flex:1;overflow:hidden;height:36px}
+.ticker-track{display:flex;animation:scroll-left 30s linear infinite}
+.ticker-inner{display:flex;gap:30px;padding:0 20px;white-space:nowrap}
+@keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== HIDDEN ADMIN BAR ===== */
+.admin-panel-bar{background:var(--teal-dark);color:white;padding:8px 20px;display:none;align-items:center;justify-content:space-between;font-size:12px;position:fixed;top:0;left:0;right:0;z-index:9999;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.admin-panel-bar.active{display:flex}
+.apb-btn{background:rgba(255,255,255,.15);border:none;color:white;padding:6px 14px;border-radius:8px;cursor:pointer;margin-right:6px}
+.apb-btn:hover{background:rgba(255,255,255,.3)}
+.apb-logout{background:var(--red)}
+
+/* ===== HEADER ===== */
+header{background:var(--white);box-shadow:0 2px 16px var(--shadow);position:sticky;top:0;z-index:95}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:20px}
+.header-logo{display:flex;align-items:center;gap:14px}
+.logo-emblem{width:56px;height:56px;background:linear-gradient(135deg,var(--teal-main),var(--teal-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;color:white;cursor:pointer;overflow:hidden;transition:var(--transition)}
+.logo-emblem:hover{transform:scale(1.05)}
+.logo-emblem img{width:100%;height:100%;object-fit:cover}
+.header-titles h1{font-family:'Amiri';font-size:20px;font-weight:700;color:var(--teal-dark)}
+.subtitle{font-size:12px;color:#666}
+.visitor-count{font-size:11px;color:var(--teal-mid);background:var(--gold-pale);padding:2px 8px;border-radius:6px;display:inline-block;margin-top:4px}
+.header-right{display:flex;align-items:center;gap:16px}
+.admin-btn-header{background:var(--teal-main);color:white;border:none;padding:8px 16px;border-radius:10px;cursor:pointer;font-family:'Cairo';font-size:12px;font-weight:600;display:none}
+.date-box{text-align:center}
+.hijri{font-family:'Amiri';font-size:13px;color:var(--gold);font-weight:600}
+.greg{font-size:11px;color:#666}
+.time-display{background:var(--teal-main);color:white;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;margin:8px 0}
+.arabesque{height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--teal-light),var(--gold),transparent);opacity:.6}
+
+/* ===== NAVIGATION ===== */
+nav{background:var(--teal-main)}
+.nav-links{display:flex;list-style:none;padding:0;margin:0;overflow-x:auto}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links li a{display:block;padding:12px 18px;color:white;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;cursor:pointer}
+.nav-links li a:hover,.nav-links li a.active{background:rgba(255,255,255,.15);border-bottom-color:var(--gold)}
+
+/* ===== PAGE LAYOUT ===== */
+.page{display:none;padding:20px 0;animation:fadeIn .3s}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page-wrap{display:grid;grid-template-columns:280px 1fr 280px;gap:20px;max-width:1400px;margin:0 auto;padding:0 20px}
+.page-wrap-full{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ===== CARDS ===== */
+.scard{background:var(--white);border-radius:16px;box-shadow:0 3px 18px var(--shadow);margin-bottom:20px;overflow:hidden}
+.scard-head{background:linear-gradient(135deg,var(--teal-main),var(--teal-mid));color:white;padding:14px 18px;font-weight:700;font-size:14px}
+.scard-body{padding:16px}
+.sec-title{font-family:'Amiri';font-size:18px;font-weight:700;color:var(--teal-dark);margin:24px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--gold-light);display:flex;align-items:center;justify-content:space-between}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,var(--teal-dark),var(--teal-main));color:white;border-radius:20px;padding:32px;text-align:center;margin-bottom:24px}
+.hero-title{font-family:'Amiri';font-size:24px;font-weight:700;margin-bottom:10px}
+.hero-sub{font-size:14px;opacity:.95;margin-bottom:20px}
+.hero-stats{display:flex;justify-content:center;gap:30px}
+.hstat{text-align:center}
+.hv{font-size:22px;font-weight:800}
+.hl{font-size:12px;opacity:.85}
+
+/* ===== CAROUSEL ===== */
+.carousel-container{position:relative;width:100%;height:400px;overflow:hidden;border-radius:16px;box-shadow:0 8px 30px var(--shadow);margin-bottom:30px}
+.carousel-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.carousel-slide.active{opacity:1}
+.carousel-slide img{width:100%;height:100%;object-fit:cover}
+.carousel-controls{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 10px;transform:translateY(-50%)}
+.carousel-btn{background:rgba(255,255,255,.9);border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--teal-dark)}
+.carousel-indicators{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.carousel-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
+.carousel-dot.active{background:white;width:30px;border-radius:5px}
+
+/* ===== NEWS ===== */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.news-item{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 3px 18px var(--shadow);display:flex;flex-direction:column}
+.news-img{height:200px;background:linear-gradient(135deg,var(--teal-light),var(--teal-main));overflow:hidden}
+.news-img img{width:100%;height:100%;object-fit:cover}
+.news-content{padding:16px;flex:1;display:flex;flex-direction:column}
+.news-meta{display:flex;gap:10px;font-size:11px;color:#666;margin-bottom:8px}
+.news-cat{background:var(--gold-pale);padding:2px 8px;border-radius:6px}
+.news-title{font-weight:700;font-size:15px;margin-bottom:8px}
+.news-excerpt{font-size:13px;color:#666;line-height:1.6;margin-bottom:12px;flex:1}
+.news-excerpt.truncated{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.read-more-btn{background:var(--teal-main);color:white;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-family:'Cairo';font-size:12px;align-self:flex-start}
+.read-more-btn:hover{background:var(--teal-dark)}
+
+/* ===== PAGINATION ===== */
+.pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:30px}
+.pagination button{background:var(--teal-main);color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-family:'Cairo';font-weight:600;transition:var(--transition)}
+.pagination button:hover{background:var(--teal-dark)}
+.pagination button:disabled{background:#ccc;cursor:not-allowed}
+.pagination span{font-weight:600;color:var(--teal-dark)}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:none;border-radius:10px;cursor:pointer;font-family:'Cairo';font-size:13px;font-weight:600;text-decoration:none}
+.btn-primary{background:var(--teal-main);color:white}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-outline{background:transparent;border:2px solid var(--teal-light);color:var(--teal-main)}
+.btn-sm{padding:6px 12px;font-size:11px}
+.btn-danger{background:var(--red);color:white}
+.btn-warning{background:var(--orange);color:white}
+.btn-success{background:var(--green-ok);color:white}
+
+/* ===== SIDEBAR VIDEOS ===== */
+.live-video-container,.custom-video-container{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 3px 18px var(--shadow);margin-bottom:16px}
+.live-video-header,.custom-video-header{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--teal-dark);padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.live-badge{background:var(--red);color:white;padding:2px 8px;border-radius:12px;font-size:10px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.video-wrapper{position:relative;padding-bottom:56.25%;background:#000}
+.video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.custom-video-list{max-height:400px;overflow-y:auto}
+.custom-video-item{border-bottom:1px solid #eee;cursor:pointer}
+.custom-video-item:hover{background:var(--cream)}
+.custom-video-thumbnail{position:relative;padding-bottom:56.25%;background:#000}
+.custom-video-thumbnail iframe,.custom-video-thumbnail video{position:absolute;top:0;left:0;width:100%;height:100%}
+.video-play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.custom-video-info{padding:12px}
+.custom-video-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.custom-video-date{font-size:11px;color:#888}
+
+/* ===== WEATHER & PRAYER ===== */
+.wx-main{text-align:center}
+.wx-icon{font-size:40px}
+.wx-temp{font-size:28px;font-weight:800}
+.wx-desc{font-size:13px;color:#666}
+.pr-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee}
+.pr-item:last-child{border-bottom:none}
+.pr-name{font-size:13px}
+.pr-time{font-family:'Amiri';font-size:15px;font-weight:700;background:var(--gold-pale);padding:4px 12px;border-radius:8px}
+
+/* ===== MAP ===== */
+.map-container{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 3px 18px var(--shadow);margin-bottom:20px}
+.map-header{background:linear-gradient(135deg,var(--teal-main),var(--teal-mid));color:white;padding:12px 16px;font-weight:700}
+.map-wrapper{height:260px}
+#municipalityMap{width:100%;height:100%;border:none}
+
+/* ===== CONTACT ===== */
+.contact-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.ci-icon{font-size:18px}
+.ci-label{font-size:11px;color:#888}
+.ci-val{font-size:13px;font-weight:600}
+
+/* ===== SERVICES GRID ===== */
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.srv-card{background:var(--white);border-radius:14px;padding:20px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 2px 10px var(--shadow)}
+.srv-card:hover{transform:translateY(-4px);border-color:var(--teal-light)}
+.srv-icon{font-size:32px;margin-bottom:10px}
+.srv-name{font-weight:700;font-size:14px;margin-bottom:6px}
+.srv-tag{display:inline-block;font-size:10px;background:var(--gold-pale);padding:3px 10px;border-radius:20px}
+
+/* ===== EVENTS ===== */
+.events-list{display:flex;flex-direction:column;gap:12px}
+.event-item{display:flex;gap:14px;padding:14px;background:var(--white);border-radius:12px;box-shadow:0 2px 10px var(--shadow)}
+.event-date{background:var(--teal-main);color:white;padding:10px;border-radius:10px;text-align:center;min-width:60px}
+.event-day{font-size:18px;font-weight:800}
+.event-month{font-size:10px}
+.event-details{flex:1}
+.event-title{font-weight:700;font-size:14px}
+.event-time{font-size:12px;color:#666}
+
+/* ===== GALLERY ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gallery-item{aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+
+/* ===== FAQ ===== */
+.faq-container{background:var(--white);border-radius:16px;padding:24px;box-shadow:0 3px 18px var(--shadow);margin-bottom:24px}
+.faq-item{border-bottom:1px solid #eee;padding:16px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-question{font-weight:700;font-size:15px;color:var(--teal-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-question:hover{color:var(--teal-main)}
+.faq-question::after{content:'▼';font-size:12px;transition:transform .3s}
+.faq-item.active .faq-question::after{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.active .faq-answer{max-height:500px;margin-top:12px}
+.faq-answer p{font-size:14px;color:#666;line-height:1.6}
+
+/* ===== ARTICLE FULL ===== */
+.article-full{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 3px 18px var(--shadow)}
+.article-full-img{width:100%;height:400px;object-fit:cover}
+.article-full-content{padding:32px}
+.article-full-header{margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--gold-light)}
+.article-full-title{font-family:'Amiri';font-size:28px;margin-bottom:12px}
+.article-full-meta{display:flex;gap:16px;font-size:13px;color:#666}
+.article-full-body{font-size:15px;line-height:1.8}
+.article-full-body p{margin-bottom:16px}
+.back-btn{background:var(--cream);color:var(--teal-main);border:none;padding:10px 20px;border-radius:10px;cursor:pointer;margin-bottom:20px}
+
+/* ===== SERVICE PAGE ===== */
+.service-header{background:linear-gradient(135deg,var(--teal-dark),var(--teal-main));color:white;padding:40px 20px;border-radius:16px;margin-bottom:24px;text-align:center}
+.service-header h1{font-family:'Amiri';font-size:28px;margin-bottom:10px}
+.service-header p{font-size:14px;opacity:.9}
+
+/* ===== FOOTER ===== */
+.footer-main{background:#1a4a4a;color:white;margin-top:40px;padding:40px 20px 20px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;max-width:1200px;margin:0 auto}
+.footer-section h4{font-family:'Amiri';font-size:18px;margin-bottom:16px;color:var(--gold-light);display:flex;align-items:center;gap:8px}
+.footer-section p,.footer-section a{font-size:13px;line-height:1.8;color:#b8d4d4;text-decoration:none;display:flex;align-items:center;gap:8px}
+.footer-section a:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:20px;text-align:center;font-size:12px;color:#88b8b8}
+
+/* ===== ADMIN ===== */
+.admin-dashboard{background:var(--white);border-radius:16px;padding:24px;box-shadow:0 3px 18px var(--shadow);margin-bottom:24px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:2px solid #eee;padding-bottom:10px}
+.admin-tab{padding:10px 20px;background:var(--cream);border:none;border-radius:10px;cursor:pointer;font-family:'Cairo';font-size:13px}
+.admin-tab.active{background:var(--teal-main);color:white}
+.admin-content{display:none}
+.admin-content.active{display:block}
+.data-table{width:100%;border-collapse:collapse;margin-top:16px}
+.data-table th,.data-table td{padding:12px;text-align:right;border-bottom:1px solid #eee}
+.data-table th{background:var(--teal-main);color:white}
+.data-table .actions{display:flex;gap:6px}
+.admin-form{background:var(--cream);border-radius:12px;padding:20px;margin-bottom:20px}
+.admin-form h4{font-family:'Amiri';margin-bottom:16px}
+.admin-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.admin-form label{display:block;font-size:13px;margin-bottom:6px}
+.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:10px;border:2px solid #ddd;border-radius:8px;font-family:'Cairo'}
+.file-upload-wrapper{border:2px dashed #ddd;border-radius:10px;padding:20px;text-align:center;background:white;cursor:pointer}
+.file-upload-wrapper input{display:none}
+.file-preview{margin-top:10px}
+.file-preview img{max-width:100px;border-radius:8px;margin:5px}
+
+/* ===== MODALS ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9999}
+.overlay.active{display:flex}
+.modal{background:white;border-radius:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:16px;left:16px;background:var(--cream);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.modal h2{font-family:'Amiri';padding:20px 24px 10px}
+.modal .btn-group{padding:16px 24px 24px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #eee}
+
+/* ===== SETTINGS PANEL ===== */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.setting-item{background:var(--cream);padding:16px;border-radius:10px}
+.setting-item label{display:block;font-weight:600;margin-bottom:8px}
+.setting-item input,.setting-item textarea{width:100%;padding:8px;border:2px solid #ddd;border-radius:6px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){.page-wrap{grid-template-columns:1fr 2fr}#sidebar-left{display:none}}
+@media(max-width:768px){
+  .header-top{flex-direction:column;text-align:center}
+  .page-wrap,.page-wrap-full{grid-template-columns:1fr !important}
+  .admin-form .form-row,.settings-grid{grid-template-columns:1fr}
+  .lang-toggle{top:60px}
+  .carousel-container{height:200px}
+  .footer-grid{grid-template-columns:1fr}
+  .emergency-alert{font-size:12px;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">⤵️ الانتقال للمحتوى الرئيسي</a>
+
+<div class="emergency-alert" id="emergencyAlert">
+  <span id="emergencyIcon">🚨</span>
+  <span id="emergencyText">تنبيه هام: حالة الطوارئ - يرجى الاتصال بالرقم 1548</span>
+  <button onclick="dismissEmergency()">✕</button>
+</div>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" id="langAR" onclick="setLanguage('ar')">عربي</button>
+  <button class="lang-btn" id="langFR" onclick="setLanguage('fr')">FR</button>
+</div>
+
+<div class="search-bar">
+  <span>🔍</span>
+  <input type="search" id="globalSearch" placeholder="ابحث..." oninput="handleSearch(this.value)">
+  <button onclick="performSearch()">بحث</button>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="ticker-bar">
+  <div class="ticker-label">📢 عاجل</div>
+  <div class="ticker-wrapper">
+    <div class="ticker-track">
+      <div class="ticker-inner" id="tickerInner1"></div>
+      <div class="ticker-inner" id="tickerInner2"></div>
+    </div>
+  </div>
+</div>
+
+<div class="admin-panel-bar" id="adminBar">
+  <span>🛡️ لوحة الإدارة (مخفية)</span>
+  <div>
+    <button class="apb-btn" onclick="goPage('admin')">📊 التحكم</button>
+    <button class="apb-btn" onclick="openModal('settingsModal')">⚙️ الإعدادات</button>
+    <button class="apb-btn apb-logout" onclick="doLogout()">🚪 خروج</button>
+  </div>
+</div>
+
+<header>
+  <div class="header-top">
+    <div class="header-logo">
+      <div class="logo-emblem" id="municipalityIcon" onclick="handleIconClick()">🏛️</div>
+      <div class="header-titles">
+        <h1 id="siteTitle">بلدية حجاج</h1>
+        <div class="subtitle" id="siteSubtitle">ولاية مستغانم</div>
+        <div class="visitor-count">👁️ <span id="visitorNum">32,841</span> زائر</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="admin-btn-header" id="adminLoginBtn" onclick="openModal('loginOverlay')">🔐 إدارة</button>
+      <div class="date-box">
+        <div class="time-display" id="timeDisplay">--:--:--</div>
+        <div class="hijri" id="hijriDate">--</div>
+        <div class="greg" id="gregDate"></div>
+      </div>
+    </div>
+  </div>
+  <div class="arabesque"></div>
+  <nav>
+    <ul class="nav-links">
+      <li><a onclick="goPage('home')" id="nav-home" class="active">🏠 الرئيسية</a></li>
+      <li><a onclick="goPage('council')" id="nav-council">🏛️ المجلس</a></li>
+      <li><a onclick="goPage('services')" id="nav-services">📋 المصالح</a></li>
+      <li><a onclick="goPage('guichets')" id="nav-guichets">🪟 الشبابيك</a></li>
+      <li><a onclick="goPage('news')" id="nav-news">📰 الأخبار</a></li>
+      <li><a onclick="goPage('gallery')" id="nav-gallery">📸 المعرض</a></li>
+      <li><a onclick="goPage('forms')" id="nav-forms">📄 الاستمارات</a></li>
+      <li><a onclick="goPage('events')" id="nav-events">📅 الفعاليات</a></li>
+      <li><a onclick="goPage('contact')" id="nav-contact">📞 اتصل بنا</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content">
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="page-wrap">
+    <aside id="sidebar-right">
+      <div class="live-video-container">
+        <div class="live-video-header"><span class="live-badge">مباشر</span>🕋 الحرم المكي</div>
+        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/live_stream?channel=UC5jIKjA5T5xJQK6gFZKqPvA" allowfullscreen></iframe></div>
+      </div>
+      <div class="live-video-container">
+        <div class="live-video-header"><span class="live-badge">مباشر</span>🕌 الحرم المدني</div>
+        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/live_stream?channel=UC9r8dRCqVqRqPqLqLqLqLqA" allowfullscreen></iframe></div>
+      </div>
+      <div class="custom-video-container" id="customVideoContainer" style="display:none">
+        <div class="custom-video-header">📹 فيديوهات البلدية</div>
+        <div class="custom-video-list" id="customVideoList"></div>
+      </div>
+      <div class="scard">
+        <div class="scard-head">🌤️ الطقس</div>
+        <div class="scard-body"><div class="wx-main"><div class="wx-icon" id="wxIcon">☀️</div><div class="wx-temp" id="wxTemp">20°C</div><div class="wx-desc" id="wxDesc">مشمس</div></div></div>
+      </div>
+      <div class="scard">
+        <div class="scard-head">🕌 مواقيت الصلاة</div>
+        <div class="scard-body" id="prayerTimes"></div>
+      </div>
+      <div class="map-container">
+        <div class="map-header">🗺️ الموقع</div>
+        <div class="map-wrapper"><iframe id="municipalityMap" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.2,35.8,0.5,36.3&marker=36.05,-0.05" loading="lazy"></iframe></div>
+      </div>
+    </aside>
+
+    <div style="grid-column:2">
+      <div class="hero">
+        <div class="hero-title" id="heroTitle">مرحباً بكم في بلدية حجاج</div>
+        <div class="hero-sub" id="heroSub">في خدمة المواطن</div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hv" id="populationCount">+18,000</div><div class="hl">ساكن</div></div>
+          <div class="hstat"><div class="hv" id="servicesCount">12</div><div class="hl">مصلحة</div></div>
+        </div>
+      </div>
+
+      <div class="carousel-container" id="homeCarousel">
+        <div class="carousel-slide active"><div style="width:100%;height:100%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-size:24px">🏛️</div></div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" onclick="moveCarousel(-1)">❯</button>
+          <button class="carousel-btn" onclick="moveCarousel(1)">❮</button>
+        </div>
+        <div class="carousel-indicators" id="carouselIndicators"></div>
+      </div>
+
+      <div class="faq-container">
+        <div class="sec-title">❓ الأسئلة الشائعة</div>
+        <div id="faqList"></div>
+      </div>
+
+      <div class="sec-title">📰 آخر الأخبار</div>
+      <div class="news-grid" id="newsContainer"></div>
+      <div class="pagination" id="homePagination"></div>
+    </div>
+
+    <aside id="sidebar-left">
+      <div class="scard">
+        <div class="scard-head">📞 اتصال</div>
+        <div class="scard-body">
+          <div class="contact-item"><span class="ci-icon">📍</span><div class="ci-val">حجاج، مستغانم</div></div>
+          <div class="contact-item"><span class="ci-icon">📞</span><div class="ci-val">045 xx xx xx</div></div>
+          <div class="contact-item"><span class="ci-icon">🚨</span><div class="ci-val" style="color:var(--red)">1548</div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- SERVICE DETAIL PAGE -->
+<div class="page" id="page-service-detail">
+  <div class="page-wrap-full">
+    <main style="grid-column:1/-1">
+      <button class="back-btn" onclick="goPage('services')">← العودة للمصالح</button>
+      <div class="service-header">
+        <h1 id="serviceDetailName">اسم المصلحة</h1>
+        <p id="serviceDetailDesc">وصف المصلحة</p>
+      </div>
+      <div class="sec-title">📰 أخبار ومقالات المصلحة</div>
+      <div class="news-grid" id="serviceNewsContainer"></div>
+      <div class="pagination" id="servicePagination"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ARTICLE PAGE -->
+<div class="page" id="page-article">
+  <div class="page-wrap-full">
+    <main style="grid-column:1/-1;max-width:900px;margin:0 auto">
+      <button class="back-btn" onclick="goBackFromArticle()">← العودة</button>
+      <article class="article-full" id="articleFullContent"></article>
+    </main>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="page-admin">
+  <div class="page-wrap-full">
+    <main style="grid-column:1/-1">
+      <div class="sec-title">📊 لوحة التحكم الشاملة</div>
+      <div class="admin-dashboard">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('settings')">⚙️ الإعدادات</button>
+          <button class="admin-tab" onclick="switchAdminTab('emergency')">🚨 الطوارئ</button>
+          <button class="admin-tab" onclick="switchAdminTab('ticker')">📢 الشريط</button>
+          <button class="admin-tab" onclick="switchAdminTab('faq')">❓ الأسئلة</button>
+          <button class="admin-tab" onclick="switchAdminTab('events')">📅 الفعاليات</button>
+          <button class="admin-tab" onclick="switchAdminTab('services')">📋 المصالح</button>
+          <button class="admin-tab" onclick="switchAdminTab('articles')">📰 الأخبار</button>
+          <button class="admin-tab" onclick="switchAdminTab('council')">🏛️ المجلس</button>
+          <button class="admin-tab" onclick="switchAdminTab('forms')">📄 الاستمارات</button>
+          <button class="admin-tab" onclick="switchAdminTab('videos')">📹 الفيديوهات</button>
+          <button class="admin-tab" onclick="switchAdminTab('gallery')">📸 المعرض</button>
+        </div>
+
+        <div class="admin-content active" id="admin-settings">
+
+            <div style="background:linear-gradient(135deg,#e8f4fd,#d1ecf1);border:2px solid #1a6b7a;border-radius:12px;padding:20px;margin-bottom:20px">
+              <h4 style="color:#0b3d4c;margin-bottom:12px">☁️ إعداد المزامنة السحابية</h4>
+              <p style="font-size:13px;color:#1e5464;margin-bottom:12px">للمزامنة بين جميع الأجهزة، أدخل بيانات JSONBin:</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                <div><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">🔑 API Key</label><input type="text" id="jbKey" placeholder="$2a$10$..." style="width:100%;padding:8px;border:2px solid #ddd;border-radius:8px;font-size:12px"></div>
+                <div><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">📦 Bin ID</label><input type="text" id="jbBin" placeholder="64abc123..." style="width:100%;padding:8px;border:2px solid #ddd;border-radius:8px;font-size:12px"></div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="saveCloudConfig()" style="margin-left:8px">💾 حفظ الإعداد</button>
+              <button class="btn btn-sm" style="background:#1a6b7a;color:white" onclick="manualSync()">☁️ مزامنة الآن</button>
+              <div style="margin-top:12px;font-size:12px;color:#666">
+                <strong>كيفية الحصول على المفتاح:</strong><br>
+                1. اذهب إلى <a href="https://jsonbin.io" target="_blank" style="color:#1a6b7a">jsonbin.io</a> → سجّل مجاناً<br>
+                2. API Keys → انسخ المفتاح → ضعه في الحقل الأول<br>
+                3. Bins → New Bin → أنشئ bin فارغ بـ <code>{}</code> → انسخ الـ ID
+              </div>
+            </div>
+
+          <div class="admin-form">
+            <h4>⚙️ إعدادات الموقع العامة</h4>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label>🏛️ أيقونة البلدية</label>
+                <input type="text" id="settingIcon" value="🏛️" maxlength="2" style="margin-bottom:8px">
+                <label class="file-upload-wrapper" style="margin-top:8px">
+                  <input type="file" id="settingLogoUpload" accept="image/*" onchange="uploadLogo(this)">
+                  <div>📎 رفع شعار</div>
+                </label>
+                <div class="file-preview" id="logoPreview"></div>
+              </div>
+              <div class="setting-item"><label>📝 اسم الموقع</label><input type="text" id="settingTitle" value="بلدية حجاج"></div>
+              <div class="setting-item"><label>📍 الوصف الفرعي</label><input type="text" id="settingSubtitle" value="ولاية مستغانم"></div>
+              <div class="setting-item"><label>👥 عدد السكان</label><input type="number" id="settingPopulation" value="18000"></div>
+              <div class="setting-item"><label>📞 رقم الطوارئ</label><input type="text" id="settingEmergency" value="1548"></div>
+              <div class="setting-item"><label>📧 البريد الإلكتروني</label><input type="email" id="settingEmail" value="mairie.hajjaj@mostaganem.dz"></div>
+            </div>
+            <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveSettings()">💾 حفظ الإعدادات</button></div>
+          </div>
+        </div>
+
+        <div class="admin-content" id="admin-emergency">
+          <div class="admin-form">
+            <h4>🚨 تنبيه حالة الطوارئ</h4>
+            <div class="form-row">
+              <div><label>الرمز</label><input type="text" id="emergencyIconInput" value="🚨" maxlength="2"></div>
+              <div><label>النص</label><input type="text" id="emergencyTextInput" value="تنبيه هام: حالة الطوارئ"></div>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:10px">
+              <button class="btn btn-primary" onclick="saveEmergencyAlert()">💾 حفظ</button>
+              <button class="btn btn-success" onclick="showEmergencyAlert()">👁️ إظهار</button>
+              <button class="btn btn-danger" onclick="hideEmergencyAlert()">❌ إخفاء</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-content" id="admin-ticker">
+          <div class="admin-form">
+            <h4>📢 شريط الأخبار العاجلة</h4>
+            <div class="form-row">
+              <div><label>الرمز</label><input type="text" id="tickerIconInput" value="📢" maxlength="2"></div>
+              <div><label>النص</label><input type="text" id="tickerTextInput" placeholder="نص الخبر"></div>
+            </div>
+            <div style="margin-top:16px"><button class="btn btn-primary" onclick="addTickerItem()">➕ إضافة</button></div>
+          </div>
+          <table class="data-table"><thead><tr><th>الرمز</th><th>النص</th><th>إجراءات</th></tr></thead><tbody id="tickerTableBody"></tbody></table>
+        </div>
+
+        <div class="admin-content" id="admin-faq">
+          <div class="admin-form">
+            <h4>❓ الأسئلة الشائعة</h4>
+            <input type="hidden" id="editFaqId">
+            <div class="form-group" style="margin-bottom:16px"><label>السؤال *</label><input type="text" id="faqQuestion"></div>
+            <div class="form-group" style="margin-bottom:16px"><label>الإجابة *</label><textarea id="faqAnswer" rows="4"></textarea></div>
+            <div style="display:flex;gap:10px"><button class="btn btn-primary" onclick="saveFaq()">💾 حفظ</button><button class="btn btn-outline" onclick="clearFaqForm()">🔄 إلغاء</button></div>
+          </div>
+          <table class="data-table"><thead><tr><th>السؤال</th><th>الإجابة</th><th>إجراءات</th></tr></thead><tbody id="faqTableBody"></tbody></table>
+        </div>
+
+        <div class="admin-content" id="admin-events">
+          <div class="admin-form">
+            <h4>📅 الفعاليات</h4>
+            <input type="hidden" id="editEventId">
+            <div class="form-row">
+              <div><label>العنوان *</label><input type="text" id="eventTitle"></div>
+              <div><label>التاريخ *</label><input type="date" id="eventDate"></div>
+            </div>
+            <div class="form-group" style="margin-bottom:16px"><label>الوقت</label><input type="time" id="eventTime" style="width:100%;padding:10px;border:2px solid #ddd;border-radius:8px"></div>
+            <div class="form-group" style="margin-bottom:16px"><label>المكان</label><input type="text" id="eventLocation" style="width:100%;padding:10px;border:2px solid #ddd;border-radius:8px"></div>
+            <div class="form-group" style="margin-bottom:16px"><label>الوصف</label><textarea id="eventDesc" rows="3"></textarea></div>
+            <div style="display:flex;gap:10px"><button class="btn btn-primary" onclick="saveEvent()">💾 حفظ</button><button class="btn btn-outline" onclick="clearEventForm()">🔄 إلغاء</button></div>
+          </div>
+          <table class="data-table"><thead><tr><th>الفعالية</th><th>التاريخ</th><th>الوقت</th><th>إجراءات</th></tr></thead><tbody id="eventsTableBody"></tbody></table>
+        </div>
+
+        <div class="admin-content" id="admin-services">
+          <div class="admin-form">
+            <h4>📋 المصالح</h4>
+            <input type="hidden" id="editServiceId">
+            <div class="form-row">
+              <div><label>الاسم *</label><input type="text" id="serviceName"></div>
+              <div><label>التصنيف</label><select id="serviceCat"><option value="🏛️ إداري">🏛️ إداري</option><option value="🏗️ أشغال">🏗️ أشغال</option><option value="❤️ اجتماعي">❤️ اجتماعي</option><option value="🌳 بيئة">🌳 بيئة</option></select></div>
+            </div>
+            <div class="form-group" style="margin-bottom:16px"><label>الوصف</label><textarea id="serviceDesc" rows="2"></textarea></div>
+            <div style="display:flex;gap:10px"><button class="btn btn-primary" onclick="saveService()">💾 حفظ</button><button class="btn btn-outline" onclick="clearServiceForm()">🔄 إلغاء</button></div>
+          </div>
+          <table class="data-table"><thead><tr><th>المصلحة</th><th>التصنيف</th><th>إجراءات</th></tr></thead><tbody id="servicesTableBody"></tbody></table>
+        </div>
+
+        <div class="admin-content" id="admin-articles">
+          <div class="admin-form">
+            <h4>📰 الأخبار</h4>
+            <input type="hidden" id="editArticleId">
+            <div class="form-row">
+              <div><label>العنوان *</label><input type="text" id="articleTitle"></div>
+              <div><label>المصلحة المرتبطة</label><select id="articleService"><option value="">بدون ارتباط</option></select></div>
+            </div>
+            <div class="form-row">
+              <div><label>التصنيف</label><select id="articleCat"><option value="🏛️ إداري">🏛️ إداري</option><option value="🌳 بيئة">🌳 بيئة</option></select></div>
+              <div><label>الحالة</label><select id="articleStatus"><option value="published">منشور</option><option value="draft">مسودة</option></select></div>
+            </div>
+            <div class="form-group" style="margin-bottom:16px"><label>صورة</label><label class="file-upload-wrapper"><input type="file" id="articleImage" accept="image/*" onchange="previewImage(this,'articleImagePreview')"><div>📎 رفع صورة</div></label><div class="file-preview" id="articleImagePreview"></div></div>
+            <div class="form-group" style="margin-bottom:16px"><label>المحتوى *</label><textarea id="articleBody" rows="6"></textarea></div>
+            <div style="display:flex;gap:10px"><button class="btn btn-primary" onclick="saveArticle()">💾 حفظ</button><button class="btn btn-outline" onclick="clearArticleForm()">🔄 إلغاء</button></div>
+          </div>
+          <table class="data-table"><thead><tr><th>العنوان</th><th>المصلحة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="articlesTableBody"></tbody></table>
+        </div>
+
+        <div class="admin-content" id="admin-council">
+          <div class="admin-form">
+            <h4>🏛️ المجلس</h4>
+            <input type="hidden" id="editMemberId">
+            <div class="form-row">
+              <div><label>الاسم *</label><input type="text" id="memberName"></div>
+              <div><label>المنصب *</label><input type="text" id="memberRole"></div>
+            </div>
+            <div class="form-row">
+              <div><label>الحزب</label><input type="text" id="memberParty"></div>
+              <div><label>صورة</label><label class="file-upload-wrapper"><input type="file" id="memberImage" accept="image/*" onchange="previewImage(this,'memberImagePreview')"><div>📎 رفع صورة</div></label><div class="file-preview" id="memberImagePreview"></div></div>
+            </div>
+            <div style="display:flex;gap:10px"><button class="btn btn-primary" onclick="saveMember()">💾 حفظ</button><button class="btn btn-outline" onclick="clearMemberForm()">🔄 إلغاء</button></div>
+          </div>
+          <table class="data-table"><thead><tr><th>الصورة</th><th>الاسم</th><th>المنصب</th><th>إجراءات</th></tr></thead><tbody id="councilTableBody"></tbody></table>
+        </div>
+
+        <div class="admin-content" id="admin-forms">
+          <div class="admin-form">
+            <h4>📄 الاستمارات</h4>
+            <input type="hidden" id="editFormId">
+            <div class="form-row">
+              <div><label>العنوان *</label><input type="text" id="formTitle"></div>
+              <div><label>التصنيف</label><select id="formCat"><option value="📄 الحالة المدنية">📄 الحالة المدنية</option><option value="🏗️ التعمير">🏗️ التعمير</option></select></div>
+            </div>
+            <div class="form-group" style="margin-bottom:16px"><label>الوصف</label><textarea id="formDesc" rows="2"></textarea></div>
+            <div class="form-group" style="margin-bottom:16px"><label>ملف PDF</label><label class="file-upload-wrapper"><input type="file" id="formFile" accept=".pdf" onchange="previewFile(this)"><div>📎 رفع ملف</div></label><div class="file-preview" id="formFilePreview"></div></div>
+            <div style="display:flex;gap:10px"><button class="btn btn-primary" onclick="saveForm()">💾 حفظ</button><button class="btn btn-outline" onclick="clearFormForm()">🔄 إلغاء</button></div>
+          </div>
+          <table class="data-table"><thead><tr><th>الاستمارة</th><th>التصنيف</th><th>الملف</th><th>إجراءات</th></tr></thead><tbody id="formsTableBody"></tbody></table>
+        </div>
+
+        <div class="admin-content" id="admin-videos">
+          <div class="admin-form">
+            <h4>📹 الفيديوهات</h4>
+            <input type="hidden" id="editVideoId">
+            <div class="form-group" style="margin-bottom:16px"><label>العنوان *</label><input type="text" id="videoTitle"></div>
+            <div class="form-group" style="margin-bottom:16px"><label>رابط YouTube</label><input type="text" id="videoUrl" placeholder="https://www.youtube.com/embed/..."></div>
+            <div class="form-group" style="margin-bottom:16px"><label>أو رفع فيديو</label><label class="file-upload-wrapper"><input type="file" id="videoFile" accept="video/*" onchange="previewVideo(this)"><div>📎 رفع فيديو</div></label><div class="file-preview" id="videoFilePreview"></div></div>
+            <div style="display:flex;gap:10px"><button class="btn btn-primary" onclick="saveVideo()">💾 حفظ</button><button class="btn btn-outline" onclick="clearVideoForm()">🔄 إلغاء</button></div>
+          </div>
+          <table class="data-table"><thead><tr><th>العنوان</th><th>النوع</th><th>إجراءات</th></tr></thead><tbody id="videosTableBody"></tbody></table>
+        </div>
+
+        <div class="admin-content" id="admin-gallery">
+          <div class="admin-form">
+            <h4>📸 المعرض</h4>
+            <input type="text" id="galleryTitle" placeholder="العنوان" style="width:100%;margin-bottom:10px;padding:10px;border:2px solid #ddd;border-radius:8px">
+            <label class="file-upload-wrapper"><input type="file" id="galleryImage" accept="image/*" onchange="previewImage(this,'galleryImagePreview')"><div>📎 رفع صورة</div></label>
+            <div class="file-preview" id="galleryImagePreview"></div>
+            <button class="btn btn-primary" style="margin-top:10px" onclick="saveGallery()">💾 حفظ</button>
+          </div>
+          <div class="gallery-grid" id="adminGalleryGrid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- OTHER PAGES -->
+<div class="page" id="page-council"><div class="page-wrap-full"><main style="grid-column:1/-1"><div class="sec-title">🏛️ المجلس</div><div class="srv-grid" id="councilMembersGrid"></div></main></div></div>
+<div class="page" id="page-services"><div class="page-wrap-full"><main style="grid-column:1/-1"><div class="sec-title">📋 المصالح</div><div class="srv-grid" id="servicesGrid"></div></main></div></div>
+<div class="page" id="page-guichets"><div class="page-wrap-full"><main style="grid-column:1/-1"><div class="sec-title">🪟 الشبابيك</div><div id="guichetsList"></div></main></div></div>
+<div class="page" id="page-news"><div class="page-wrap-full"><main style="grid-column:1/-1"><div class="sec-title">📰 الأخبار</div><div class="news-grid" id="newsFullContainer"></div><div class="pagination" id="newsPagination"></div></main></div></div>
+<div class="page" id="page-gallery"><div class="page-wrap-full"><main style="grid-column:1/-1"><div class="sec-title">📸 المعرض</div><div class="gallery-grid" id="galleryGrid"></div></main></div></div>
+<div class="page" id="page-forms"><div class="page-wrap-full"><main style="grid-column:1/-1"><div class="sec-title">📄 الاستمارات</div><div class="srv-grid" id="formsGrid"></div></main></div></div>
+<div class="page" id="page-events"><div class="page-wrap-full"><main style="grid-column:1/-1"><div class="sec-title">📅 الفعاليات</div><div class="events-list" id="eventsFullList"></div></main></div></div>
+<div class="page" id="page-contact"><div class="page-wrap-full"><main style="grid-column:1/-1"><div class="sec-title">📞 اتصل بنا</div><div class="scard" style="padding:24px"><p id="contactInfo">📍 حجاج، مستغانم<br>📞 045 xx xx xx<br>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7d101c140f141853151c17171c173d10120e091c1a1c131810531907">[email&#160;protected]</a></p></div></main></div></div>
+
+</main>
+
+<footer class="footer-main">
+  <div class="footer-grid">
+    <div class="footer-section">
+      <h4>🏛️ <span id="footerTitle">بلدية حجاج</span></h4>
+      <p id="footerDesc">بلدية حجاج من بلديات ولاية مستغانم، تعمل على تقديم أفضل الخدمات الإدارية للمواطنين.</p>
+      <p>الجمهورية الجزائرية الديمقراطية الشعبية</p>
+    </div>
+    <div class="footer-section">
+      <h4>📞 اتصل بنا</h4>
+      <p>📍 <span id="footerAddress">حجاج، مستغانم</span></p>
+      <p>📞 <span id="footerPhone">xx xx xx 045</span></p>
+      <p>📧 <span id="footerEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b8d5d9d1cad1dd96d0d9d2d2d9d2f8d5d7cbccd9dfd9d6ddd596dcc2">[email&#160;protected]</a></span></p>
+      <p>🚨 طوارئ: <span id="footerEmergency">1548</span></p>
+    </div>
+    <div class="footer-section">
+      <h4>🔗 روابط مفيدة</h4>
+      <p><a href="#">📋 الشبابيك الإدارية</a></p>
+      <p><a href="#">📄 تحميل الاستمارات</a></p>
+      <p><a href="#">موقع ولاية مستغانم</a></p>
+      <p><a href="#">وزارة الداخلية</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 جميع الحقوق محفوظة — <span id="footerCopyright">بلدية حجاج، ولاية مستغانم</span></div>
+</footer>
+
+<!-- MODALS -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginOverlay')">✕</button>
+    <h2>🔐 تسجيل الدخول</h2>
+    <div style="padding:0 24px 24px">
+      <input type="text" id="adminUser" placeholder="اسم المستخدم" style="width:100%;padding:12px;margin-bottom:12px;border:2px solid #ddd;border-radius:10px;font-family:'Cairo'">
+      <input type="password" id="adminPass" placeholder="كلمة المرور" style="width:100%;padding:12px;margin-bottom:12px;border:2px solid #ddd;border-radius:10px;font-family:'Cairo'">
+      <button class="btn btn-primary" style="width:100%" onclick="doLogin()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="settingsModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('settingsModal')">✕</button>
+    <h2>⚙️ الإعدادات السريعة</h2>
+    <div style="padding:0 24px 24px">
+      <button class="btn btn-primary" style="width:100%;margin-bottom:10px" onclick="goPage('admin');closeModal('settingsModal')">📊 لوحة التحكم الكاملة</button>
+      <button class="btn btn-outline" style="width:100%" onclick="exportAllData()">📥 تصدير البيانات</button>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const KEYS={articles:'h_arts',services:'h_services',guichets:'h_guichets',events:'h_events',gallery:'h_gallery',videos:'h_videos',admin:'h_admin',lang:'h_lang',faq:'h_faq',ticker:'h_ticker',council:'h_council',forms:'h_forms',settings:'h_settings',emergency:'h_emergency',visitors:'h_visitors'};
+// ===== JSONBIN STORAGE (مزامنة سحابية بدون إعداد) =====
+// ============================================================
+// 1. اذهب إلى: https://jsonbin.io
+// 2. سجّل مجاناً بأي بريد إلكتروني
+// 3. اضغط API Keys → انسخ المفتاح
+// 4. اضغط Create Bin → أنشئ bin فارغ → انسخ الـ BIN_ID
+// 5. ضع المفتاح والـ ID هنا:
+// ============================================================
+let JSONBIN_KEY = '$2a$10$Qqu6kAnHwND6UJNW6PplNOeYoOV/XebwQ7fmwnQHjEbUhhTxAoTRK';
+let JSONBIN_BIN = '69c004d0aa77b81da90a70fe';
+
+const _cache = {};
+let _syncTimer = null;
+let _pendingSync = false;
+
+function save(k, v) {
+  _cache[k] = v;
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {}
+  // جدولة مزامنة بعد ثانيتين (لتجميع التغييرات)
+  if (JSONBIN_KEY !== 'YOUR_API_KEY') {
+    clearTimeout(_syncTimer);
+    _syncTimer = setTimeout(pushToCloud, 2000);
+  }
+  return true;
+}
+
+function load(k, d = null) {
+  if (_cache[k] !== undefined) return _cache[k];
+  try {
+    const i = localStorage.getItem(k);
+    if (i) { _cache[k] = JSON.parse(i); return _cache[k]; }
+  } catch(e) {}
+  return d;
+}
+
+function _buildPayload() {
+  // تجميع كل البيانات (بدون الصور الكبيرة لتوفير الحجم)
+  const payload = {};
+  for (const k of Object.values(KEYS)) {
+    if (k === KEYS.admin) continue; // لا نشارك حالة تسجيل الدخول
+    const v = _cache[k];
+    if (v !== undefined && v !== null) {
+      payload[k] = _stripImages(v);
+    }
+  }
+  return payload;
+}
+
+function _stripImages(v) {
+  if (!v || typeof v !== 'object') return v;
+  if (Array.isArray(v)) return v.map(i => _stripImages(i));
+  const c = {};
+  for (const [k, val] of Object.entries(v)) {
+    if (typeof val === 'string' && val.startsWith('data:') && val.length > 10000) {
+      c[k] = ''; // الصور تبقى محلية فقط
+    } else {
+      c[k] = _stripImages(val);
+    }
+  }
+  return c;
+}
+
+async function pushToCloud() {
+  if (JSONBIN_KEY === 'YOUR_API_KEY' || !JSONBIN_BIN || JSONBIN_BIN === 'YOUR_BIN_ID') return;
+  try {
+    const payload = _buildPayload();
+    await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': JSONBIN_KEY
+      },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) {
+    console.warn('Cloud sync error:', e);
+  }
+}
+
+async function loadFromCloud() {
+  if (JSONBIN_KEY === 'YOUR_API_KEY' || !JSONBIN_BIN || JSONBIN_BIN === 'YOUR_BIN_ID') return;
+  try {
+    showToast('🔄 جارٍ تحميل البيانات...', 'info');
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN}/latest`, {
+      headers: { 'X-Master-Key': JSONBIN_KEY }
+    });
+    if (!res.ok) return;
+    const json = await res.json();
+    const data = json.record;
+    if (!data) return;
+    // دمج مع البيانات المحلية (الصور تبقى محلية)
+    for (const [k, v] of Object.entries(data)) {
+      if (v !== null && v !== undefined) {
+        const localVal = (() => { try { const i = localStorage.getItem(k); return i ? JSON.parse(i) : null; } catch(e) { return null; } })();
+        _cache[k] = _mergeLocal(v, localVal);
+        try { localStorage.setItem(k, JSON.stringify(_cache[k])); } catch(e) {}
+      }
+    }
+    _refreshAll();
+    showToast('✅ تم تحميل البيانات', 'success');
+  } catch(e) {
+    console.warn('Cloud load error:', e);
+  }
+}
+
+function _mergeLocal(cloud, local) {
+  if (!local || typeof cloud !== 'object') return cloud;
+  if (Array.isArray(cloud) && Array.isArray(local)) {
+    return cloud.map(item => {
+      if (!item || !item.id) return item;
+      const li = local.find(l => l && l.id === item.id);
+      return li ? _mergeLocal(item, li) : item;
+    });
+  }
+  const r = { ...cloud };
+  for (const k of Object.keys(r)) {
+    // استعادة الصور المحلية
+    if ((r[k] === '' || r[k] === null) && local[k] && typeof local[k] === 'string' && local[k].startsWith('data:')) {
+      r[k] = local[k];
+    } else if (r[k] && typeof r[k] === 'object') {
+      r[k] = _mergeLocal(r[k], local[k] || {});
+    }
+  }
+  return r;
+}
+
+function _refreshAll() {
+  applySettings();
+  renderNews(); renderServicesPublic(); renderCouncilPublic();
+  renderFormsPublic(); renderGalleryPublic(); renderCarousel();
+  renderCustomVideos(); renderFaq(); renderTicker(); renderEventsPublic();
+  const emg = load(KEYS.emergency, defEmergency());
+  if (emg.show) {
+    document.getElementById('emergencyAlert').classList.remove('hidden');
+    document.getElementById('emergencyIcon').textContent = emg.icon;
+    document.getElementById('emergencyText').textContent = emg.text;
+  } else {
+    document.getElementById('emergencyAlert').classList.add('hidden');
+  }
+}
+
+// زر مزامنة يدوية في لوحة التحكم
+function manualSync() {
+  if (JSONBIN_KEY === 'YOUR_API_KEY') {
+    showToast('⚠️ أدخل مفتاح JSONBin أولاً', 'error');
+    return;
+  }
+  loadFromCloud();
+}
+
+
+  applySettings();renderNews();renderServicesPublic();renderCouncilPublic();
+  renderFormsPublic();renderGalleryPublic();renderCarousel();
+  renderCustomVideos();renderFaq();renderTicker();renderEventsPublic();
+  const emg=load(KEYS.emergency,defEmergency());
+  if(emg.show){document.getElementById('emergencyAlert').classList.remove('hidden');document.getElementById('emergencyIcon').textContent=emg.icon;document.getElementById('emergencyText').textContent=emg.text;}
+  else document.getElementById('emergencyAlert').classList.add('hidden');
+}
+
+
+
+const defSettings=()=>({icon:'🏛️',title:'بلدية حجاج',subtitle:'ولاية مستغانم',population:18000,email:'mairie.hajjaj@mostaganem.dz',emergency:'1548',logo:''});
+const defEmergency=()=>({show:true,icon:'🚨',text:'تنبيه هام: حالة الطوارئ - يرجى الاتصال بالرقم 1548'});
+const defTicker=()=>[{id:'t1',icon:'📢',text:'مواعيد جديدة لاستلام الوثائق'}];
+const defFaq=()=>[{id:'f1',q:'كيف يمكنني طلب شهادة ميلاد؟',a:'يمكنك طلب شهادة الميلاد من مصلحة الحالة المدنية أو عبر الموقع الإلكتروني'},{id:'f2',q:'ما هي وثائق رخصة البناء؟',a:'عقد الملكية، مخطط معماري، شهادة التعمير، نسخة من بطاقة التعريف'}];
+const defArticles=()=>[
+  {id:'a1',title:'إطلاق خدمة جديدة',body:'يسعد بلدية حجاج الإعلان عن خدمة جديدة...',cat:'🏛️ إداري',service:'s1',date:'2026-03-10',status:'published',image:''},
+  {id:'a2',title:'حملة تشجير',body:'ضمن مبادرة البلدية للتحضر الأخضر...',cat:'🌳 بيئة',service:'s2',date:'2026-03-08',status:'published',image:''},
+  {id:'a3',title:'اجتماع المجلس',body:'انعقد المجلس البلدي لمناقشة...',cat:'🏛️ إداري',service:'s1',date:'2026-03-05',status:'published',image:''}
+];
+const defServices=()=>[{id:'s1',name:'المصلحة الإدارية',cat:'🏛️ إداري',desc:'شهادات الميلاد والإقامة'},{id:'s2',name:'مصلحة التعمير',cat:'🏗️ أشغال',desc:'رخص البناء والمطابقة'},{id:'s3',name:'الشؤون الاجتماعية',cat:'❤️ اجتماعي',desc:'الإعانات والدعم'}];
+const defCouncil=()=>[{id:'c1',name:'أحمد بن علي',role:'رئيس المجلس',party:'مستقل',image:''}];
+const defForms=()=>[{id:'f1',title:'طلب شهادة ميلاد',cat:'📄 الحالة المدنية',desc:'نموذج طلب شهادة الميلاد',file:''}];
+const defVideos=()=>[];
+const defGallery=()=>[];
+const defEvents=()=>[{id:'e1',title:'يوم النظافة البلدي',date:'2026-03-25',time:'08:00',location:'جميع الأحياء',desc:'حملة تنظيف'}];
+
+function initData(){
+  if(!load(KEYS.settings))save(KEYS.settings,defSettings());
+  if(!load(KEYS.emergency))save(KEYS.emergency,defEmergency());
+  if(!load(KEYS.ticker))save(KEYS.ticker,defTicker());
+  if(!load(KEYS.faq))save(KEYS.faq,defFaq());
+  if(!load(KEYS.articles))save(KEYS.articles,defArticles());
+  if(!load(KEYS.services))save(KEYS.services,defServices());
+  if(!load(KEYS.council))save(KEYS.council,defCouncil());
+  if(!load(KEYS.forms))save(KEYS.forms,defForms());
+  if(!load(KEYS.videos))save(KEYS.videos,defVideos());
+  if(!load(KEYS.gallery))save(KEYS.gallery,defGallery());
+  if(!load(KEYS.events))save(KEYS.events,defEvents());
+  if(!load(KEYS.visitors))save(KEYS.visitors,{count:32841,lastVisit:new Date().toDateString()});
+}
+
+let currentLang=load(KEYS.lang,'ar');
+let isAdmin=load(KEYS.admin,false);
+let currentCarouselIndex=0;
+let iconClickCount=0;
+let iconClickTimer=null;
+
+function handleIconClick(){
+  iconClickCount++;
+  if(iconClickTimer)clearTimeout(iconClickTimer);
+  iconClickTimer=setTimeout(()=>{iconClickCount=0;},2000);
+  if(iconClickCount>=4){
+    iconClickCount=0;
+    if(!isAdmin){openModal('loginOverlay');}
+    else{document.getElementById('adminBar').classList.toggle('active');showToast('✅ لوحة الإدارة','success');}
+  }
+}
+
+function setLanguage(lang){
+  currentLang=lang;save(KEYS.lang,lang);
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.getElementById('langAR').classList.toggle('active',lang==='ar');
+  document.getElementById('langFR').classList.toggle('active',lang==='fr');
+}
+
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast');t.textContent=msg;t.className=`toast ${type} show`;
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function doLogin(){
+  if(document.getElementById('adminUser').value==='admin'&&document.getElementById('adminPass').value==='hajjaj2026'){
+    isAdmin=true;save(KEYS.admin,true);closeModal('loginOverlay');
+    document.getElementById('adminBar').classList.add('active');
+    showToast('✅ تم الدخول - اضغط 4 مرات على الأيقونة','success');
+  }else showToast('❌ بيانات خاطئة','error');
+}
+function doLogout(){
+  isAdmin=false;save(KEYS.admin,false);
+  document.getElementById('adminBar').classList.remove('active');
+  showToast('✅ تم الخروج','success');
+}
+
+function goPage(page,articleId=null,serviceId=null){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  if(page==='article'&&articleId){document.getElementById('page-article').classList.add('active');loadArticleFull(articleId);}
+  else if(page==='service-detail'&&serviceId){document.getElementById('page-service-detail').classList.add('active');loadServiceDetail(serviceId);}
+  else{document.getElementById('page-'+page).classList.add('active');document.getElementById('nav-'+page)?.classList.add('active');if(page==='home')initCarousel();}
+  window.scrollTo({top:0});
+}
+
+function goBackFromArticle(){
+  const serviceId=sessionStorage.getItem('currentServiceId');
+  if(serviceId)loadServiceDetail(serviceId);else goPage('news');
+}
+
+function switchAdminTab(tab){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-content').forEach(c=>c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('admin-'+tab).classList.add('active');
+  renderAdminTables();
+}
+
+let currentPage=1;
+const itemsPerPage=6;
+
+function renderPagination(containerId,totalItems,renderFunction){
+  const totalPages=Math.ceil(totalItems/itemsPerPage);
+  const container=document.getElementById(containerId);
+  if(totalPages<=1){container.innerHTML='';return;}
+  container.innerHTML=`<button onclick="changePage(${currentPage-1},'${renderFunction}','${containerId}')" ${currentPage===1?'disabled':''}>السابق</button><span>صفحة ${currentPage} من ${totalPages}</span><button onclick="changePage(${currentPage+1},'${renderFunction}','${containerId}')" ${currentPage===totalPages?'disabled':''}>التالي</button>`;
+}
+
+function changePage(newPage,renderFunction,containerId){
+  const totalItems=load(KEYS.articles,[]).filter(a=>a.status==='published').length;
+  const totalPages=Math.ceil(totalItems/itemsPerPage);
+  if(newPage<1||newPage>totalPages)return;
+  currentPage=newPage;
+  if(renderFunction==='renderNews')renderNews();
+  else if(renderFunction==='renderServiceNews')renderServiceNews(currentServiceId);
+}
+
+let currentServiceId=null;
+function loadServiceDetail(serviceId){
+  currentServiceId=serviceId;sessionStorage.setItem('currentServiceId',serviceId);
+  const service=load(KEYS.services,[]).find(s=>s.id===serviceId);
+  if(!service){showToast('❌ المصلحة غير موجودة','error');goPage('services');return;}
+  document.getElementById('serviceDetailName').textContent=service.name;
+  document.getElementById('serviceDetailDesc').textContent=service.desc||'';
+  renderServiceNews(serviceId);window.scrollTo({top:0});
+}
+function renderServiceNews(serviceId){
+  const articles=load(KEYS.articles,[]).filter(a=>a.status==='published'&&a.service===serviceId);
+  const services=load(KEYS.services,[]);
+  const paginatedArticles=articles.slice((currentPage-1)*itemsPerPage,currentPage*itemsPerPage);
+  document.getElementById('serviceNewsContainer').innerHTML=paginatedArticles.map(a=>`<article class="news-item"><div class="news-img">${a.image?`<img src="${a.image}">`:''}</div><div class="news-content"><div class="news-meta"><span class="news-cat">${a.cat}</span><span>📅 ${a.date}</span></div><h3 class="news-title">${a.title}</h3><p class="news-excerpt truncated">${a.body}</p><button class="read-more-btn" onclick="goPage('article','${a.id}')">اقرأ المزيد ←</button></div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#666;padding:40px">لا توجد أخبار لهذه المصلحة</p>';
+  renderPagination('servicePagination',articles.length,'renderServiceNews');
+}
+
+function dismissEmergency(){document.getElementById('emergencyAlert').classList.add('hidden');}
+function showEmergencyAlert(){document.getElementById('emergencyAlert').classList.remove('hidden');}
+function hideEmergencyAlert(){const emg=load(KEYS.emergency,defEmergency());emg.show=false;save(KEYS.emergency,emg);document.getElementById('emergencyAlert').classList.add('hidden');showToast('✅ تم إخفاء التنبيه','success');}
+function saveEmergencyAlert(){const icon=document.getElementById('emergencyIconInput').value,text=document.getElementById('emergencyTextInput').value;save(KEYS.emergency,{show:true,icon,text});document.getElementById('emergencyAlert').classList.remove('hidden');document.getElementById('emergencyIcon').textContent=icon;document.getElementById('emergencyText').textContent=text;showToast('✅ تم الحفظ','success');}
+
+function updateVisitorCount(){
+  const visitors=load(KEYS.visitors,{count:32841,lastVisit:new Date().toDateString()});
+  const today=new Date().toDateString();
+  if(visitors.lastVisit!==today){visitors.count+=Math.floor(Math.random()*50)+1;visitors.lastVisit=today;save(KEYS.visitors,visitors);}
+  document.getElementById('visitorNum').textContent=visitors.count.toLocaleString('ar');
+}
+
+function updateTimeAndDate(){
+  const now=new Date();
+  document.getElementById('timeDisplay').textContent=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  document.getElementById('gregDate').textContent=now.toLocaleDateString('ar-DZ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const hijriMonths=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  const h=new Date(now);h.setDate(now.getDate()-11);
+  document.getElementById('hijriDate').textContent=`${h.getDate()} ${hijriMonths[h.getMonth()]} 1447 هـ`;
+}
+
+function uploadLogo(input){
+  if(input.files&&input.files[0]){
+    const reader=new FileReader();
+    reader.onload=e=>{const img=document.createElement('img');img.src=e.target.result;img.style.cssText='max-width:100px;border-radius:8px;margin:5px';document.getElementById('logoPreview').appendChild(img);const s=load(KEYS.settings,defSettings());s.logo=e.target.result;save(KEYS.settings,s);applySettings();};
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function saveSettings(){
+  const settings={icon:document.getElementById('settingIcon').value,title:document.getElementById('settingTitle').value,subtitle:document.getElementById('settingSubtitle').value,population:document.getElementById('settingPopulation').value,email:document.getElementById('settingEmail').value,emergency:document.getElementById('settingEmergency').value,logo:load(KEYS.settings,defSettings()).logo};
+  save(KEYS.settings,settings);applySettings();showToast('✅ تم حفظ الإعدادات','success');
+}
+
+function applySettings(){
+  const s=load(KEYS.settings,defSettings());
+  document.getElementById('municipalityIcon').innerHTML=s.logo?`<img src="${s.logo}" alt="شعار البلدية">`:s.icon;
+  document.getElementById('siteTitle').textContent=s.title;
+  document.getElementById('siteSubtitle').textContent=s.subtitle;
+  document.getElementById('populationCount').textContent='+'+parseInt(s.population).toLocaleString();
+  document.getElementById('footerTitle').textContent=s.title;
+  document.getElementById('footerEmail').textContent=s.email;
+  document.getElementById('footerEmergency').textContent=s.emergency;
+  document.getElementById('contactInfo').innerHTML=`📍 حجاج، مستغانم<br>📞 ${s.emergency}<br>📧 ${s.email}`;
+}
+
+function addTickerItem(){
+  const icon=document.getElementById('tickerIconInput').value,text=document.getElementById('tickerTextInput').value;
+  if(!text){showToast('⚠️ أدخل النص','error');return;}
+  let ticker=load(KEYS.ticker,defTicker());ticker.push({id:'t'+Date.now(),icon,text});save(KEYS.ticker,ticker);
+  renderTickerTable();renderTicker();document.getElementById('tickerTextInput').value='';showToast('✅ تمت الإضافة','success');
+}
+function deleteTickerItem(id){save(KEYS.ticker,load(KEYS.ticker,[]).filter(t=>t.id!==id));renderTickerTable();renderTicker();showToast('✅ تم الحذف','success');}
+function renderTickerTable(){document.getElementById('tickerTableBody').innerHTML=load(KEYS.ticker,[]).map(t=>`<tr><td>${t.icon}</td><td>${t.text}</td><td><button class="btn btn-sm btn-danger" onclick="deleteTickerItem('${t.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="3">لا توجد عناصر</td></tr>';}
+function renderTicker(){const content=load(KEYS.ticker,[]).map(t=>`<div style="padding:0 20px;white-space:nowrap">${t.icon} ${t.text}</div>`).join('');document.getElementById('tickerInner1').innerHTML=content;document.getElementById('tickerInner2').innerHTML=content;}
+
+function saveFaq(){
+  const id=document.getElementById('editFaqId').value||'f'+Date.now();
+  const q=document.getElementById('faqQuestion').value,a=document.getElementById('faqAnswer').value;
+  if(!q||!a){showToast('⚠️ املأ الحقول','error');return;}
+  let faq=load(KEYS.faq,[]);const idx=faq.findIndex(f=>f.id===id);
+  if(idx>=0)faq[idx]={id,q,a};else faq.push({id,q,a});
+  save(KEYS.faq,faq);renderFaqTable();renderFaq();clearFaqForm();showToast('✅ تم الحفظ','success');
+}
+function editFaq(id){const f=load(KEYS.faq,[]).find(x=>x.id===id);if(!f)return;document.getElementById('editFaqId').value=f.id;document.getElementById('faqQuestion').value=f.q;document.getElementById('faqAnswer').value=f.a;}
+function deleteFaq(id){save(KEYS.faq,load(KEYS.faq,[]).filter(f=>f.id!==id));renderFaqTable();renderFaq();showToast('✅ تم الحذف','success');}
+function clearFaqForm(){document.getElementById('editFaqId').value='';document.getElementById('faqQuestion').value='';document.getElementById('faqAnswer').value='';}
+function renderFaqTable(){document.getElementById('faqTableBody').innerHTML=load(KEYS.faq,[]).map(f=>`<tr><td>${f.q}</td><td>${f.a.substring(0,50)}...</td><td class="actions"><button class="btn btn-sm btn-warning" onclick="editFaq('${f.id}')">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteFaq('${f.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="3">لا توجد أسئلة</td></tr>';}
+function renderFaq(){document.getElementById('faqList').innerHTML=load(KEYS.faq,[]).map(f=>`<div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('active')">${f.q}</div><div class="faq-answer"><p>${f.a}</p></div></div>`).join('');}
+
+function saveEvent(){
+  const id=document.getElementById('editEventId').value||'e'+Date.now();
+  const title=document.getElementById('eventTitle').value,date=document.getElementById('eventDate').value;
+  if(!title||!date){showToast('⚠️ املأ الحقول','error');return;}
+  let events=load(KEYS.events,[]);const idx=events.findIndex(e=>e.id===id);
+  const ev={id,title,date,time:document.getElementById('eventTime').value,location:document.getElementById('eventLocation').value,desc:document.getElementById('eventDesc').value};
+  if(idx>=0)events[idx]=ev;else events.push(ev);
+  save(KEYS.events,events);renderEventsTable();renderEventsPublic();clearEventForm();showToast('✅ تم الحفظ','success');
+}
+function editEvent(id){const e=load(KEYS.events,[]).find(x=>x.id===id);if(!e)return;document.getElementById('editEventId').value=e.id;document.getElementById('eventTitle').value=e.title;document.getElementById('eventDate').value=e.date;document.getElementById('eventTime').value=e.time||'';document.getElementById('eventLocation').value=e.location||'';document.getElementById('eventDesc').value=e.desc||'';}
+function deleteEvent(id){save(KEYS.events,load(KEYS.events,[]).filter(e=>e.id!==id));renderEventsTable();renderEventsPublic();showToast('✅ تم الحذف','success');}
+function clearEventForm(){['editEventId','eventTitle','eventDate','eventTime','eventLocation','eventDesc'].forEach(id=>document.getElementById(id).value='');}
+function renderEventsTable(){document.getElementById('eventsTableBody').innerHTML=load(KEYS.events,[]).map(e=>`<tr><td>${e.title}</td><td>${e.date}</td><td>${e.time||'-'}</td><td class="actions"><button class="btn btn-sm btn-warning" onclick="editEvent('${e.id}')">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteEvent('${e.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="4">لا توجد فعاليات</td></tr>';}
+function renderEventsPublic(){document.getElementById('eventsFullList').innerHTML=load(KEYS.events,[]).map(e=>`<div class="event-item"><div class="event-date"><div class="event-day">${e.date.split('-')[2]}</div><div class="event-month">${e.date.split('-')[1]}</div></div><div class="event-details"><div class="event-title">${e.title}</div><div class="event-time">🕐 ${e.time||'كل اليوم'} • 📍 ${e.location||'-'}</div>${e.desc?`<p style="font-size:12px;color:#666;margin-top:4px">${e.desc}</p>`:''}</div></div>`).join('');}
+
+function saveService(){
+  const id=document.getElementById('editServiceId').value||'s'+Date.now();
+  const name=document.getElementById('serviceName').value;
+  if(!name){showToast('⚠️ أدخل الاسم','error');return;}
+  let services=load(KEYS.services,[]);const idx=services.findIndex(s=>s.id===id);
+  const svc={id,name,cat:document.getElementById('serviceCat').value,desc:document.getElementById('serviceDesc').value};
+  if(idx>=0)services[idx]=svc;else services.push(svc);
+  save(KEYS.services,services);renderServicesTable();renderServicesPublic();clearServiceForm();showToast('✅ تم الحفظ','success');
+}
+function editService(id){const s=load(KEYS.services,[]).find(x=>x.id===id);if(!s)return;document.getElementById('editServiceId').value=s.id;document.getElementById('serviceName').value=s.name;document.getElementById('serviceCat').value=s.cat;document.getElementById('serviceDesc').value=s.desc;}
+function deleteService(id){save(KEYS.services,load(KEYS.services,[]).filter(s=>s.id!==id));renderServicesTable();renderServicesPublic();showToast('✅ تم الحذف','success');}
+function clearServiceForm(){['editServiceId','serviceName','serviceDesc'].forEach(id=>document.getElementById(id).value='');}
+function renderServicesTable(){
+  const services=load(KEYS.services,[]);
+  document.getElementById('servicesTableBody').innerHTML=services.map(s=>`<tr><td>${s.name}</td><td>${s.cat}</td><td class="actions"><button class="btn btn-sm btn-warning" onclick="editService('${s.id}')">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteService('${s.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="3">لا توجد مصالح</td></tr>';
+  const sel=document.getElementById('articleService');if(sel)sel.innerHTML='<option value="">بدون ارتباط</option>'+services.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+}
+function renderServicesPublic(){const services=load(KEYS.services,[]);document.getElementById('servicesGrid').innerHTML=services.map(s=>`<div class="srv-card" onclick="goPage('service-detail',null,'${s.id}')"><div class="srv-icon">🏛️</div><div class="srv-name">${s.name}</div><span class="srv-tag">${s.cat}</span></div>`).join('');document.getElementById('servicesCount').textContent=services.length;}
+
+function saveArticle(){
+  const id=document.getElementById('editArticleId').value||'a'+Date.now();
+  const title=document.getElementById('articleTitle').value,body=document.getElementById('articleBody').value;
+  if(!title||!body){showToast('⚠️ املأ الحقول','error');return;}
+  let articles=load(KEYS.articles,[]);const idx=articles.findIndex(a=>a.id===id);
+  const doSave=(img='')=>{const art={id,title,cat:document.getElementById('articleCat').value,service:document.getElementById('articleService').value,body,status:document.getElementById('articleStatus').value,date:new Date().toISOString().split('T')[0],image:img};if(idx>=0)articles[idx]=art;else articles.unshift(art);save(KEYS.articles,articles);renderArticlesTable();renderNews();clearArticleForm();showToast('✅ تم الحفظ','success');};
+  const imgInput=document.getElementById('articleImage');
+  if(imgInput.files&&imgInput.files[0]){const r=new FileReader();r.onload=e=>doSave(e.target.result);r.readAsDataURL(imgInput.files[0]);}
+  else doSave(articles.find(a=>a.id===id)?.image||'');
+}
+function editArticle(id){const a=load(KEYS.articles,[]).find(x=>x.id===id);if(!a)return;document.getElementById('editArticleId').value=a.id;document.getElementById('articleTitle').value=a.title;document.getElementById('articleCat').value=a.cat;document.getElementById('articleService').value=a.service||'';document.getElementById('articleBody').value=a.body;document.getElementById('articleStatus').value=a.status;}
+function deleteArticle(id){save(KEYS.articles,load(KEYS.articles,[]).filter(a=>a.id!==id));renderArticlesTable();renderNews();showToast('✅ تم الحذف','success');}
+function clearArticleForm(){['editArticleId','articleTitle','articleBody'].forEach(id=>document.getElementById(id).value='');document.getElementById('articleImage').value='';document.getElementById('articleImagePreview').innerHTML='';}
+function renderArticlesTable(){
+  const articles=load(KEYS.articles,[]);const services=load(KEYS.services,[]);
+  document.getElementById('articlesTableBody').innerHTML=articles.map(a=>{const svc=services.find(s=>s.id===a.service);return`<tr><td>${a.title}</td><td>${svc?svc.name:'-'}</td><td>${a.date}</td><td class="actions"><button class="btn btn-sm btn-warning" onclick="editArticle('${a.id}')">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteArticle('${a.id}')">🗑️</button></td></tr>`;}).join('')||'<tr><td colspan="4">لا توجد أخبار</td></tr>';
+}
+function loadArticleFull(id){
+  const a=load(KEYS.articles,[]).find(x=>x.id===id);if(!a){showToast('❌ غير موجود','error');goPage('news');return;}
+  const svc=load(KEYS.services,[]).find(s=>s.id===a.service);
+  document.getElementById('articleFullContent').innerHTML=`${a.image?`<img src="${a.image}" class="article-full-img">`:''}<div class="article-full-content"><div class="article-full-header"><h1 class="article-full-title">${a.title}</h1><div class="article-full-meta"><span>${a.cat}</span><span>📅 ${a.date}</span>${svc?`<span>🏛️ ${svc.name}</span>`:''}</div></div><div class="article-full-body">${a.body.split('\n').map(p=>`<p>${p}</p>`).join('')}</div></div>`;
+}
+
+function saveMember(){
+  const id=document.getElementById('editMemberId').value||'c'+Date.now();
+  const name=document.getElementById('memberName').value,role=document.getElementById('memberRole').value;
+  if(!name||!role){showToast('⚠️ املأ الحقول','error');return;}
+  let council=load(KEYS.council,[]);const idx=council.findIndex(m=>m.id===id);
+  const doSave=(img='')=>{const m={id,name,role,party:document.getElementById('memberParty').value,image:img};if(idx>=0)council[idx]=m;else council.push(m);save(KEYS.council,council);renderCouncilTable();renderCouncilPublic();clearMemberForm();showToast('✅ تم الحفظ','success');};
+  const imgInput=document.getElementById('memberImage');
+  if(imgInput.files&&imgInput.files[0]){const r=new FileReader();r.onload=e=>doSave(e.target.result);r.readAsDataURL(imgInput.files[0]);}
+  else doSave(council.find(m=>m.id===id)?.image||'');
+}
+function editMember(id){const m=load(KEYS.council,[]).find(x=>x.id===id);if(!m)return;document.getElementById('editMemberId').value=m.id;document.getElementById('memberName').value=m.name;document.getElementById('memberRole').value=m.role;document.getElementById('memberParty').value=m.party;}
+function deleteMember(id){save(KEYS.council,load(KEYS.council,[]).filter(m=>m.id!==id));renderCouncilTable();renderCouncilPublic();showToast('✅ تم الحذف','success');}
+function clearMemberForm(){['editMemberId','memberName','memberRole','memberParty'].forEach(id=>document.getElementById(id).value='');document.getElementById('memberImage').value='';document.getElementById('memberImagePreview').innerHTML='';}
+function renderCouncilTable(){document.getElementById('councilTableBody').innerHTML=load(KEYS.council,[]).map(m=>`<tr><td>${m.image?`<img src="${m.image}" style="width:40px;height:40px;object-fit:cover;border-radius:50%">`:''}</td><td>${m.name}</td><td>${m.role}</td><td class="actions"><button class="btn btn-sm btn-warning" onclick="editMember('${m.id}')">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteMember('${m.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="4">لا يوجد أعضاء</td></tr>';}
+function renderCouncilPublic(){document.getElementById('councilMembersGrid').innerHTML=load(KEYS.council,[]).map(m=>`<div class="srv-card"><div class="srv-icon">${m.image?`<img src="${m.image}" style="width:60px;height:60px;object-fit:cover;border-radius:50%">`:'👤'}</div><div class="srv-name">${m.name}</div><span class="srv-tag">${m.role}</span></div>`).join('');}
+
+function saveForm(){
+  const id=document.getElementById('editFormId').value||'f'+Date.now();
+  const title=document.getElementById('formTitle').value;if(!title){showToast('⚠️ أدخل العنوان','error');return;}
+  let forms=load(KEYS.forms,[]);const idx=forms.findIndex(f=>f.id===id);
+  const doSave=(file='')=>{const form={id,title,cat:document.getElementById('formCat').value,desc:document.getElementById('formDesc').value,file};if(idx>=0)forms[idx]=form;else forms.push(form);save(KEYS.forms,forms);renderFormsTable();renderFormsPublic();clearFormForm();showToast('✅ تم الحفظ','success');};
+  const fileInput=document.getElementById('formFile');
+  if(fileInput.files&&fileInput.files[0]){const r=new FileReader();r.onload=e=>doSave(e.target.result);r.readAsDataURL(fileInput.files[0]);}
+  else doSave(forms.find(f=>f.id===id)?.file||'');
+}
+function editForm(id){const f=load(KEYS.forms,[]).find(x=>x.id===id);if(!f)return;document.getElementById('editFormId').value=f.id;document.getElementById('formTitle').value=f.title;document.getElementById('formCat').value=f.cat;document.getElementById('formDesc').value=f.desc;}
+function deleteForm(id){save(KEYS.forms,load(KEYS.forms,[]).filter(f=>f.id!==id));renderFormsTable();renderFormsPublic();showToast('✅ تم الحذف','success');}
+function clearFormForm(){['editFormId','formTitle','formDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('formFile').value='';document.getElementById('formFilePreview').innerHTML='';}
+function renderFormsTable(){document.getElementById('formsTableBody').innerHTML=load(KEYS.forms,[]).map(f=>`<tr><td>${f.title}</td><td>${f.cat}</td><td>${f.file?'📄 ملف':'-'}</td><td class="actions"><button class="btn btn-sm btn-warning" onclick="editForm('${f.id}')">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteForm('${f.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="4">لا توجد استمارات</td></tr>';}
+function renderFormsPublic(){document.getElementById('formsGrid').innerHTML=load(KEYS.forms,[]).map(f=>`<div class="srv-card"><div class="srv-icon">📄</div><div class="srv-name">${f.title}</div><span class="srv-tag">${f.cat}</span>${f.file?`<button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="downloadForm('${f.id}')">📥 تحميل</button>`:''}</div>`).join('');}
+function downloadForm(id){const f=load(KEYS.forms,[]).find(x=>x.id===id);if(!f||!f.file){showToast('⚠️ لا يوجد ملف','error');return;}const a=document.createElement('a');a.href=f.file;a.download=f.title+'.pdf';a.click();showToast('📥 جاري التحميل','info');}
+
+function previewImage(input,previewId){const p=document.getElementById(previewId);p.innerHTML='';if(input.files&&input.files[0]){const r=new FileReader();r.onload=e=>{const img=document.createElement('img');img.src=e.target.result;img.style.cssText='max-width:100px;border-radius:8px;margin:5px';p.appendChild(img);};r.readAsDataURL(input.files[0]);}}
+function previewVideo(input){const p=document.getElementById('videoFilePreview');p.innerHTML='';if(input.files&&input.files[0]){const d=document.createElement('div');d.textContent=`🎬 ${input.files[0].name}`;d.style.cssText='padding:10px;background:var(--gold-pale);border-radius:8px;margin-top:10px';p.appendChild(d);}}
+function previewFile(input){const p=document.getElementById('formFilePreview');p.innerHTML='';if(input.files&&input.files[0]){const d=document.createElement('div');d.textContent=`📄 ${input.files[0].name}`;d.style.cssText='padding:10px;background:var(--gold-pale);border-radius:8px;margin-top:10px';p.appendChild(d);}}
+
+function saveVideo(){
+  const id=document.getElementById('editVideoId').value||'v'+Date.now();
+  const title=document.getElementById('videoTitle').value,url=document.getElementById('videoUrl').value;
+  if(!title){showToast('⚠️ أدخل العنوان','error');return;}
+  let videos=load(KEYS.videos,[]);const idx=videos.findIndex(v=>v.id===id);
+  const fileInput=document.getElementById('videoFile');
+  if(fileInput.files&&fileInput.files[0]){const r=new FileReader();r.onload=e=>{const v={id,title,type:'local',url:e.target.result,date:new Date().toISOString().split('T')[0]};if(idx>=0)videos[idx]=v;else videos.unshift(v);save(KEYS.videos,videos);renderVideosTable();renderCustomVideos();clearVideoForm();showToast('✅ تم الحفظ','success');};r.readAsDataURL(fileInput.files[0]);}
+  else if(url){const v={id,title,type:'youtube',url,date:new Date().toISOString().split('T')[0]};if(idx>=0)videos[idx]=v;else videos.unshift(v);save(KEYS.videos,videos);renderVideosTable();renderCustomVideos();clearVideoForm();showToast('✅ تم الحفظ','success');}
+  else showToast('⚠️ أدخل رابط أو ارفع فيديو','error');
+}
+function deleteVideo(id){save(KEYS.videos,load(KEYS.videos,[]).filter(v=>v.id!==id));renderVideosTable();renderCustomVideos();showToast('✅ تم الحذف','success');}
+function clearVideoForm(){['editVideoId','videoTitle','videoUrl'].forEach(id=>document.getElementById(id).value='');document.getElementById('videoFile').value='';document.getElementById('videoFilePreview').innerHTML='';}
+function renderVideosTable(){document.getElementById('videosTableBody').innerHTML=load(KEYS.videos,[]).map(v=>`<tr><td>${v.title}</td><td>${v.type==='youtube'?'📺 YouTube':'📁 محلي'}</td><td class="actions"><button class="btn btn-sm btn-danger" onclick="deleteVideo('${v.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan="3">لا توجد فيديوهات</td></tr>';}
+function renderCustomVideos(){const videos=load(KEYS.videos,[]);const container=document.getElementById('customVideoContainer');if(!videos.length){container.style.display='none';return;}container.style.display='block';document.getElementById('customVideoList').innerHTML=videos.map(v=>`<div class="custom-video-item"><div class="custom-video-thumbnail">${v.type==='youtube'?`<iframe src="${v.url}"></iframe>`:`<video><source src="${v.url}"></video>`}<div class="video-play-icon">▶</div></div><div class="custom-video-info"><div class="custom-video-title">${v.title}</div><div class="custom-video-date">📅 ${v.date}</div></div></div>`).join('');}
+
+function saveGallery(){
+  const id='gl'+Date.now(),title=document.getElementById('galleryTitle').value,imgInput=document.getElementById('galleryImage');
+  if(!imgInput.files||!imgInput.files[0]){showToast('⚠️ اختر صورة','error');return;}
+  const r=new FileReader();r.onload=e=>{let g=load(KEYS.gallery,[]);g.push({id,title,image:e.target.result});save(KEYS.gallery,g);renderGalleryTable();renderGalleryPublic();renderCarousel();document.getElementById('galleryTitle').value='';document.getElementById('galleryImage').value='';document.getElementById('galleryImagePreview').innerHTML='';showToast('✅ تم الحفظ','success');};r.readAsDataURL(imgInput.files[0]);
+}
+function deleteGallery(id){save(KEYS.gallery,load(KEYS.gallery,[]).filter(g=>g.id!==id));renderGalleryTable();renderGalleryPublic();renderCarousel();showToast('✅ تم الحذف','success');}
+function renderGalleryTable(){document.getElementById('adminGalleryGrid').innerHTML=load(KEYS.gallery,[]).map(g=>`<div class="gallery-item" style="position:relative"><img src="${g.image}"><button class="btn btn-sm btn-danger" onclick="deleteGallery('${g.id}')" style="position:absolute;top:5px;left:5px">🗑️</button></div>`).join('');}
+function renderGalleryPublic(){document.getElementById('galleryGrid').innerHTML=load(KEYS.gallery,[]).map(g=>`<div class="gallery-item"><img src="${g.image}"></div>`).join('');}
+
+function renderNews(){
+  const articles=load(KEYS.articles,[]).filter(a=>a.status==='published');
+  const services=load(KEYS.services,[]);
+  const paged=articles.slice((currentPage-1)*itemsPerPage,currentPage*itemsPerPage);
+  const html=paged.map(a=>{const svc=services.find(s=>s.id===a.service);return`<article class="news-item"><div class="news-img">${a.image?`<img src="${a.image}">`:''}</div><div class="news-content"><div class="news-meta"><span class="news-cat">${a.cat}</span><span>📅 ${a.date}</span>${svc?`<span>🏛️ ${svc.name}</span>`:''}</div><h3 class="news-title">${a.title}</h3><p class="news-excerpt truncated">${a.body}</p><button class="read-more-btn" onclick="goPage('article','${a.id}')">اقرأ المزيد ←</button></div></article>`;}).join('')||'<p>لا توجد أخبار</p>';
+  document.getElementById('newsContainer').innerHTML=html;
+  document.getElementById('newsFullContainer').innerHTML=html;
+  renderPagination('homePagination',articles.length,'renderNews');
+  renderPagination('newsPagination',articles.length,'renderNews');
+}
+
+function renderAdminTables(){renderServicesTable();renderArticlesTable();renderCouncilTable();renderFormsTable();renderVideosTable();renderGalleryTable();renderFaqTable();renderTickerTable();renderEventsTable();}
+
+function renderCarousel(){
+  const gallery=load(KEYS.gallery,[]);
+  const carousel=document.getElementById('homeCarousel');if(!carousel)return;
+  carousel.querySelectorAll('.carousel-slide').forEach(s=>{if(!s.querySelector('.carousel-controls'))s.remove();});
+  if(!gallery.length){const s=document.createElement('div');s.className='carousel-slide active';s.innerHTML='<div style="width:100%;height:100%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-size:24px">🏛️</div>';carousel.insertBefore(s,carousel.querySelector('.carousel-controls'));}
+  else{gallery.forEach((g,i)=>{const s=document.createElement('div');s.className='carousel-slide'+(i===0?' active':'');s.innerHTML=`<img src="${g.image}" alt="${g.title}">`;carousel.insertBefore(s,carousel.querySelector('.carousel-controls'));});}
+  const slides=carousel.querySelectorAll('.carousel-slide:not(.carousel-controls *)');
+  const ind=document.getElementById('carouselIndicators');ind.innerHTML='';
+  for(let i=0;i<slides.length;i++){const d=document.createElement('div');d.className='carousel-dot'+(i===0?' active':'');d.onclick=()=>goToSlide(i);ind.appendChild(d);}
+}
+function initCarousel(){renderCarousel();}
+function moveCarousel(dir){
+  const slides=document.querySelectorAll('#homeCarousel .carousel-slide:not(.carousel-controls *)');
+  const dots=document.querySelectorAll('#carouselIndicators .carousel-dot');
+  if(!slides.length)return;
+  slides[currentCarouselIndex].classList.remove('active');dots[currentCarouselIndex]?.classList.remove('active');
+  currentCarouselIndex=(currentCarouselIndex+dir+slides.length)%slides.length;
+  slides[currentCarouselIndex].classList.add('active');dots[currentCarouselIndex]?.classList.add('active');
+}
+function goToSlide(i){
+  const slides=document.querySelectorAll('#homeCarousel .carousel-slide:not(.carousel-controls *)');
+  const dots=document.querySelectorAll('#carouselIndicators .carousel-dot');
+  if(!slides.length)return;
+  slides[currentCarouselIndex].classList.remove('active');dots[currentCarouselIndex]?.classList.remove('active');
+  currentCarouselIndex=i;slides[currentCarouselIndex].classList.add('active');dots[currentCarouselIndex]?.classList.add('active');
+}
+
+function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+function exportAllData(){
+  const data={settings:load(KEYS.settings),emergency:load(KEYS.emergency),articles:load(KEYS.articles),services:load(KEYS.services),council:load(KEYS.council),forms:load(KEYS.forms),videos:load(KEYS.videos),gallery:load(KEYS.gallery),faq:load(KEYS.faq),ticker:load(KEYS.ticker),events:load(KEYS.events)};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hajjaj-backup.json';a.click();
+  showToast('📥 تم التصدير','success');
+}
+function handleSearch(q){
+  if(q.length<2){document.getElementById('searchResults').classList.remove('active');return;}
+  const articles=load(KEYS.articles,[]).filter(a=>a.title.toLowerCase().includes(q.toLowerCase()));
+  const results=document.getElementById('searchResults');
+  results.innerHTML=articles.slice(0,5).map(a=>`<div class="search-result-item" onclick="goPage('article','${a.id}')"><strong>${a.title}</strong></div>`).join('')||'<div style="padding:14px">لا توجد نتائج</div>';
+  results.classList.add('active');
+}
+function performSearch(){}
+
+function saveCloudConfig(){
+  const key=document.getElementById('jbKey').value.trim();
+  const bin=document.getElementById('jbBin').value.trim();
+  if(!key||!bin){showToast('⚠️ أدخل المفتاح والـ ID','error');return;}
+  // حفظ الإعداد محلياً
+  try{localStorage.setItem('_jbKey',key);localStorage.setItem('_jbBin',bin);}catch(e){}
+  // تحديث المتغيرات (نعيد تحميل الصفحة لتطبيق الإعداد)
+  showToast('✅ تم الحفظ — سيتم تطبيق الإعداد بعد إعادة التحميل','success');
+  setTimeout(()=>location.reload(),2000);
+}
+
+// تحميل إعداد JSONBin المحفوظ
+(function loadCloudConfig(){
+  try{
+    const k=localStorage.getItem('_jbKey');
+    const b=localStorage.getItem('_jbBin');
+    if(k&&b){
+      // تحديث المتغيرات في الكود
+      window._jbKey=k; window._jbBin=b;
+    }
+  }catch(e){}
+})();
+
+function init(){
+  initData();applySettings();updateVisitorCount();updateTimeAndDate();setInterval(updateTimeAndDate,1000);
+  const emg=load(KEYS.emergency,defEmergency());
+  if(emg.show){document.getElementById('emergencyAlert').classList.remove('hidden');document.getElementById('emergencyIcon').textContent=emg.icon;document.getElementById('emergencyText').textContent=emg.text;}
+  else document.getElementById('emergencyAlert').classList.add('hidden');
+  renderNews();renderServicesPublic();renderCouncilPublic();renderFormsPublic();renderGalleryPublic();renderCarousel();renderCustomVideos();renderFaq();renderTicker();renderEventsPublic();
+  document.getElementById('prayerTimes').innerHTML='<div class="pr-item"><span class="pr-name">&#127749; الفجر</span><span class="pr-time">05:08</span></div><div class="pr-item"><span class="pr-name">&#9728;&#65039; الظهر</span><span class="pr-time">12:45</span></div><div class="pr-item"><span class="pr-name">&#127751; العصر</span><span class="pr-time">16:05</span></div><div class="pr-item"><span class="pr-name">&#127750; المغرب</span><span class="pr-time">18:32</span></div><div class="pr-item"><span class="pr-name">&#127769; العشاء</span><span class="pr-time">19:55</span></div>';
+  setInterval(()=>{currentCarouselIndex=0;moveCarousel(1);},5000);
+  // تحميل من السحابة عند فتح الصفحة
+  loadFromCloud();
+  // تحديث كل 30 ثانية
+  setInterval(loadFromCloud, 30000);
+}
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+</script>
+
+
+
+</body>
+</html>
